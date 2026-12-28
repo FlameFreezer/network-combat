@@ -5,6 +5,7 @@ using Fusion.Sockets;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using NetCombat.Core;
 
 public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
 {
@@ -24,14 +25,29 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
         {
             sceneInfo.AddSceneRef(scene, LoadSceneMode.Additive);
         }
-
-        await _runner.StartGame(new StartGameArgs()
+        if (mode == GameMode.Host)
         {
-            GameMode = mode,
-            SessionName = "TestRoom",
-            Scene = scene,
-            SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>()
-        });
+            await _runner.StartGame(new StartGameArgs()
+            {
+                GameMode = mode,
+                //SessionName = "Hi",
+                Scene = scene,
+                SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>(),
+                SessionNameGenerator = () => "Hi",
+            });
+        }
+        else if (mode == GameMode.Client)
+        {
+            await _runner.StartGame(new StartGameArgs()
+            {
+                GameMode = mode,
+                SessionName = "Hi",
+                Scene = scene,
+                SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>(),
+                //SessionNameGenerator = () => "Hi",
+            });
+        }
+        EventBus.Instance.SessionJoined(_runner.SessionInfo.Name);
     }
 
     private void OnGUI()
@@ -64,7 +80,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     {
         if (!runner.IsServer) return;
 
-        Vector2 spawnPosition = new Vector2((player.RawEncoded % runner.Config.Simulation.PlayerCount) * 3, 1);
+        Vector2 spawnPosition = new Vector2(player.RawEncoded % runner.Config.Simulation.PlayerCount * 3, 1);
         NetworkObject networkPlayerObject = runner.Spawn(_playerPrefab, spawnPosition, Quaternion.identity, player);
         _spawnedCharacters.Add(player, networkPlayerObject);
     }

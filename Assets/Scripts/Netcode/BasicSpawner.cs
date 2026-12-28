@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using NetCombat.Core;
+using System.Text;
 
 public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
 {
@@ -14,7 +15,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     private Dictionary<PlayerRef, NetworkObject> _spawnedCharacters = new Dictionary<PlayerRef, NetworkObject>();
     private InputAction _moveAction;
     private string _sessionName;
-    private string _sessionPassword;
+    private string _sessionPassword = "";
 
     async void StartGame(GameMode mode)
     {
@@ -27,16 +28,16 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
         {
             sceneInfo.AddSceneRef(scene, LoadSceneMode.Additive);
         }
-
         await _runner.StartGame(new StartGameArgs()
         {
             GameMode = mode,
             SessionName = _sessionName,
             Scene = scene,
-            SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>()
+            SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>(),
+            ConnectionToken = Encoding.UTF8.GetBytes(_sessionPassword)
         });
 
-        EventBus.Instance.SessionJoined(_runner.SessionInfo.Name);
+        //EventBus.Instance.SessionJoined(_runner.SessionInfo.Name);
     }
 
     private void OnGUI()
@@ -115,11 +116,21 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     }
     void INetworkRunnerCallbacks.OnConnectRequest(NetworkRunner runner, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token)
     {
-        Debug.Log("Connect request received");
+        if (runner.IsClient) return;
+        string clientPassword = Encoding.UTF8.GetString(token);
+        Debug.Log($"Client Password: {clientPassword}");
+        if (_sessionPassword.Equals(clientPassword))
+        {
+            request.Accept();
+        }
+        else
+        {
+            request.Refuse();
+        }
     }
     void INetworkRunnerCallbacks.OnConnectFailed(NetworkRunner runner, NetAddress remoteAddress, NetConnectFailedReason reason)
     {
-        
+    
     }
     void INetworkRunnerCallbacks.OnSessionListUpdated(NetworkRunner runner, List<SessionInfo> sessionList)
     {

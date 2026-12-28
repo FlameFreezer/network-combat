@@ -14,6 +14,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     private Dictionary<PlayerRef, NetworkObject> _spawnedCharacters = new Dictionary<PlayerRef, NetworkObject>();
     private InputAction _moveAction;
     private string _sessionName;
+    private string _sessionPassword;
 
     async void StartGame(GameMode mode)
     {
@@ -32,8 +33,9 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
             GameMode = mode,
             SessionName = _sessionName,
             Scene = scene,
-            SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>(),
+            SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>()
         });
+
         EventBus.Instance.SessionJoined(_runner.SessionInfo.Name);
     }
 
@@ -59,6 +61,10 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
         EventBus.Instance.OnSessionNameInputted += (sessionName) =>
         {
             _sessionName = sessionName;
+        };
+        EventBus.Instance.OnSessionPasswordInputted += (password) =>
+        {
+            _sessionPassword = password;
         };
     }
 
@@ -109,7 +115,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     }
     void INetworkRunnerCallbacks.OnConnectRequest(NetworkRunner runner, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token)
     {
-        
+        Debug.Log("Connect request received");
     }
     void INetworkRunnerCallbacks.OnConnectFailed(NetworkRunner runner, NetAddress remoteAddress, NetConnectFailedReason reason)
     {

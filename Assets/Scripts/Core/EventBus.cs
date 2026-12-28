@@ -1,3 +1,4 @@
+using System;
 namespace NetCombat
 {
     namespace Core
@@ -16,16 +17,23 @@ namespace NetCombat
                     return _inst;
                 }
             }
-            public event System.Action<string> OnSessionJoined;
+            public event Action<string> OnSessionJoined;
 
             public void SessionJoined(string sessionName)
             {
                 OnSessionJoined?.Invoke(sessionName);
             }
-            public event System.Action<string> OnSessionNameInputted;
+            public event Action<string> OnSessionNameInputted;
             public void SessionNameInputted(string sessionName)
             {
                 OnSessionNameInputted?.Invoke(sessionName);
+            }
+
+            public event Action<string> OnSessionPasswordInputted;
+
+            public void SessionPasswordInputted(string password)
+            {
+                OnSessionPasswordInputted?.Invoke(password);
             }
         }
     }

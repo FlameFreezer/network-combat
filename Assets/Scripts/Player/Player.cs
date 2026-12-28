@@ -32,7 +32,6 @@ public class Player : NetworkBehaviour
             data.Direction.Normalize();
             _body.MovePosition(speed * Runner.DeltaTime * data.Direction + _body.position);
         }
-        //transform.rotation = Quaternion.identity;
     }
 
 }

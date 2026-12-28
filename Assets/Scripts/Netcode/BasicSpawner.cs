@@ -80,19 +80,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     {
         var data = new NetworkInputData();
 
-        var actionValue = _moveAction.ReadValue<Vector2>();
-        /*
-        const float DEADZONE = 0.02f;
-        if (Mathf.Abs(actionValue.x) < DEADZONE)
-        {
-            actionValue.x = 0.0f;
-        }
-        if (Mathf.Abs(actionValue.y) < DEADZONE)
-        {
-            actionValue.y = 0.0f;
-        }
-        */
-        data.Direction = actionValue;
+        data.Direction = _moveAction.ReadValue<Vector2>();
 
         input.Set(data);
     }
@@ -117,10 +105,6 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
         
     }
     void INetworkRunnerCallbacks.OnConnectFailed(NetworkRunner runner, NetAddress remoteAddress, NetConnectFailedReason reason)
-    {
-        
-    }
-    void INetworkRunnerCallbacks.OnUserSimulationMessage(NetworkRunner runner, SimulationMessagePtr message)
     {
         
     }

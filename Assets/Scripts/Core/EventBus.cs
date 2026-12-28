@@ -22,6 +22,11 @@ namespace NetCombat
             {
                 OnSessionJoined?.Invoke(sessionName);
             }
+            public event System.Action<string> OnSessionNameInputted;
+            public void SessionNameInputted(string sessionName)
+            {
+                OnSessionNameInputted?.Invoke(sessionName);
+            }
         }
     }
 }

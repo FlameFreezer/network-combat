@@ -13,6 +13,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     [SerializeField] private NetworkPrefabRef _playerPrefab;
     private Dictionary<PlayerRef, NetworkObject> _spawnedCharacters = new Dictionary<PlayerRef, NetworkObject>();
     private InputAction _moveAction;
+    private string _sessionName;
 
     async void StartGame(GameMode mode)
     {
@@ -25,29 +26,15 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
         {
             sceneInfo.AddSceneRef(scene, LoadSceneMode.Additive);
         }
-        if (mode == GameMode.Host)
+
+        await _runner.StartGame(new StartGameArgs()
         {
-            await _runner.StartGame(new StartGameArgs()
-            {
-                GameMode = mode,
-                //SessionName = "Hi",
-                Scene = scene,
-                SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>(),
-                SessionNameGenerator = () => "Hi",
-            });
-            EventBus.Instance.SessionJoined(_runner.SessionInfo.Name);
-        }
-        else if (mode == GameMode.Client)
-        {
-            await _runner.StartGame(new StartGameArgs()
-            {
-                GameMode = mode,
-                SessionName = "Hi",
-                Scene = scene,
-                SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>(),
-                //SessionNameGenerator = () => "Hi",
-            });
-        }
+            GameMode = mode,
+            SessionName = _sessionName,
+            Scene = scene,
+            SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>(),
+        });
+        EventBus.Instance.SessionJoined(_runner.SessionInfo.Name);
     }
 
     private void OnGUI()
@@ -69,6 +56,10 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     void Start()
     {
         _moveAction = InputSystem.actions.FindAction("Move");
+        EventBus.Instance.OnSessionNameInputted += (sessionName) =>
+        {
+            _sessionName = sessionName;
+        };
     }
 
     // Update is called once per frame

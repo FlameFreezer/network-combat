@@ -35,6 +35,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
                 SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>(),
                 SessionNameGenerator = () => "Hi",
             });
+            EventBus.Instance.SessionJoined(_runner.SessionInfo.Name);
         }
         else if (mode == GameMode.Client)
         {
@@ -47,7 +48,6 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
                 //SessionNameGenerator = () => "Hi",
             });
         }
-        EventBus.Instance.SessionJoined(_runner.SessionInfo.Name);
     }
 
     private void OnGUI()

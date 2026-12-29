@@ -1,4 +1,5 @@
 using System;
+using Fusion;
 namespace NetCombat
 {
     namespace Core
@@ -17,12 +18,16 @@ namespace NetCombat
                     return _inst;
                 }
             }
-            public event Action<string> OnSessionJoined;
-
-            public void SessionJoined(string sessionName)
+            private EventBus()
             {
-                OnSessionJoined?.Invoke(sessionName);
+
             }
+            public event Action OnSessionJoined;
+            public void SessionJoined()
+            {
+                OnSessionJoined?.Invoke();
+            }
+
             public event Action<string> OnSessionNameInputted;
             public void SessionNameInputted(string sessionName)
             {
@@ -34,6 +39,13 @@ namespace NetCombat
             public void SessionPasswordInputted(string password)
             {
                 OnSessionPasswordInputted?.Invoke(password);
+            }
+
+            public event Action<GameMode> OnGameStartRequested;
+
+            public void RequestStartGame(GameMode mode)
+            {
+                OnGameStartRequested?.Invoke(mode);
             }
         }
     }

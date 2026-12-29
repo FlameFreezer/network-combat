@@ -14,10 +14,7 @@ public class SessionNameInput : MonoBehaviour
         {
             EventBus.Instance.SessionNameInputted(inputtedString);
         });
-        EventBus.Instance.OnSessionJoined += (_) =>
-        {
-            gameObject.SetActive(false);
-        };
+        EventBus.Instance.OnSessionJoined += Deactivate;
     }
 
     // Update is called once per frame
@@ -25,4 +22,15 @@ public class SessionNameInput : MonoBehaviour
     {
         
     }
+
+    void OnDestroy()
+    {
+        EventBus.Instance.OnSessionJoined -= Deactivate;
+    }
+
+    private void Deactivate()
+    {
+        gameObject.SetActive(false);
+    }
+
 }

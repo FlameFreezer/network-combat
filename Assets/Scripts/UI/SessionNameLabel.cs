@@ -10,10 +10,6 @@ public class SessionNameLabel : MonoBehaviour
     void Start()
     {
         _tmp = GetComponent<TextMeshProUGUI>(); 
-        EventBus.Instance.OnSessionJoined += (sessionName) =>
-        {
-            _tmp.text = $"Session Name: {sessionName}";
-        };
     }
 
     // Update is called once per frame

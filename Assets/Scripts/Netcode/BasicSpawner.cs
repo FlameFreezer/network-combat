@@ -19,6 +19,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
 
     async void StartGame(GameMode mode)
     {
+        if (_runner != null) return;
         _runner = gameObject.AddComponent<NetworkRunner>();
         _runner.ProvideInput = true;
 
@@ -36,12 +37,11 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
             SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>(),
             ConnectionToken = Encoding.UTF8.GetBytes(_sessionPassword)
         });
-
-        //EventBus.Instance.SessionJoined(_runner.SessionInfo.Name);
     }
 
     private void OnGUI()
     {
+        /*
         if (_runner == null)
         {
             if (GUI.Button(new Rect(0, 0, 200, 40), "Host"))
@@ -54,6 +54,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
                 StartGame(GameMode.Client);
             }
         }
+        */
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -67,6 +68,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
         {
             _sessionPassword = password;
         };
+        EventBus.Instance.OnGameStartRequested += StartGame;
     }
 
     // Update is called once per frame
@@ -74,6 +76,12 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     {
 
     }
+
+    void OnDestroy()
+    {
+        EventBus.Instance.OnGameStartRequested -= StartGame;
+    }
+
     void INetworkRunnerCallbacks.OnPlayerJoined(NetworkRunner runner, PlayerRef player)
     {
         if (!runner.IsServer) return;

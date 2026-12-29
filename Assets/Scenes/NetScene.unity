@@ -526,6 +526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicSpawner
   _playerPrefab:
     RawGuidValue: 405d5c0adf40e2f4e80d762d6e3886c8
+  _combatScenePath: Combat
 --- !u!4 &310889349
 Transform:
   m_ObjectHideFlags: 0

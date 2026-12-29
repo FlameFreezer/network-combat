@@ -23,22 +23,11 @@ public class StartGameButton : MonoBehaviour
                 EventBus.Instance.RequestStartGame(GameMode.Client);
             }
         });
-        EventBus.Instance.OnSessionJoined += Deactivate;
     }
 
     // Update is called once per frame
     void Update()
     {
         
-    }
-
-    void OnDestroy()
-    {
-        EventBus.Instance.OnSessionJoined -= Deactivate;
-    }
-
-    private void Deactivate()
-    {
-        gameObject.SetActive(false);
     }
 }

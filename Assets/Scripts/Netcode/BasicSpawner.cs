@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using NetCombat.Core;
 using System.Text;
+using UnityEditor;
 
 public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
 {
@@ -16,6 +17,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     private InputAction _moveAction;
     private string _sessionName;
     private string _sessionPassword = "";
+    [SerializeField] private string _combatScenePath;
 
     async void StartGame(GameMode mode)
     {
@@ -23,7 +25,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
         _runner = gameObject.AddComponent<NetworkRunner>();
         _runner.ProvideInput = true;
 
-        var scene = SceneRef.FromIndex(SceneManager.GetActiveScene().buildIndex);
+        var scene = SceneRef.FromIndex(SceneUtility.GetBuildIndexByScenePath(_combatScenePath));
         var sceneInfo = new NetworkSceneInfo();
         if (scene.IsValid)
         {

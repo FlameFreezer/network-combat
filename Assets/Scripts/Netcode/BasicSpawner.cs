@@ -7,14 +7,13 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using NetCombat.Core;
 using System.Text;
-using UnityEditor;
 
 public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
 {
     private NetworkRunner _runner;
     [SerializeField] private NetworkPrefabRef _playerPrefab;
     private Dictionary<PlayerRef, NetworkObject> _spawnedCharacters = new Dictionary<PlayerRef, NetworkObject>();
-    private InputAction _moveAction;
+    //private InputAction _moveAction;
     private string _sessionName;
     private string _sessionPassword = "";
     [SerializeField] private string _combatScenePath;
@@ -41,27 +40,10 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
         });
     }
 
-    private void OnGUI()
-    {
-        /*
-        if (_runner == null)
-        {
-            if (GUI.Button(new Rect(0, 0, 200, 40), "Host"))
-            {
-                StartGame(GameMode.Host);
-            }
-
-            if (GUI.Button(new Rect(0, 40, 200, 40), "Join"))
-            {
-                StartGame(GameMode.Client);
-            }
-        }
-        */
-    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _moveAction = InputSystem.actions.FindAction("Move");
+        //_moveAction = InputSystem.actions.FindAction("Move");
         EventBus.Instance.OnSessionNameInputted += (sessionName) =>
         {
             _sessionName = sessionName;
@@ -102,11 +84,13 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     }
     void INetworkRunnerCallbacks.OnInput(NetworkRunner runner, NetworkInput input)
     {
+        /*
         var data = new NetworkInputData();
 
         data.Direction = _moveAction.ReadValue<Vector2>();
 
         input.Set(data);
+        */
     }
     void INetworkRunnerCallbacks.OnInputMissing(NetworkRunner runner, PlayerRef player, NetworkInput input)
     {
@@ -122,13 +106,12 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     }
     void INetworkRunnerCallbacks.OnDisconnectedFromServer(NetworkRunner runner, NetDisconnectReason reason)
     {
-        
+
     }
     void INetworkRunnerCallbacks.OnConnectRequest(NetworkRunner runner, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token)
     {
         if (runner.IsClient) return;
         string clientPassword = Encoding.UTF8.GetString(token);
-        Debug.Log($"Client Password: {clientPassword}");
         if (_sessionPassword.Equals(clientPassword))
         {
             request.Accept();
@@ -140,7 +123,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     }
     void INetworkRunnerCallbacks.OnConnectFailed(NetworkRunner runner, NetAddress remoteAddress, NetConnectFailedReason reason)
     {
-    
+
     }
     void INetworkRunnerCallbacks.OnSessionListUpdated(NetworkRunner runner, List<SessionInfo> sessionList)
     {

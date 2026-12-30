@@ -7,6 +7,7 @@ public class Player : NetworkBehaviour
     public float speed;
     private NetworkRigidbody _netbody;
     private Rigidbody2D _body;
+    [SerializeField] private SpriteRenderer _sprite;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,10 +28,15 @@ public class Player : NetworkBehaviour
 
     public override void FixedUpdateNetwork()
     {
-        if (GetInput(out NetworkInputData data))
+        if (GetInput(out PlayerInputData data))
         {
-            data.Direction.Normalize();
-            _body.MovePosition(speed * Runner.DeltaTime * data.Direction + _body.position);
+            data.moveDirection.Normalize();
+            _body.MovePosition(speed * Runner.DeltaTime * data.moveDirection + _body.position);
+            _sprite.color = Color.purple;
+        }
+        else
+        {
+            _sprite.color = Color.white;
         }
     }
 

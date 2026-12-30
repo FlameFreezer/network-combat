@@ -10,39 +10,23 @@ public struct PlayerInputData : INetworkInput
     public Vector2 moveDirection;
 }
 
-public class PlayerInput : NetworkBehaviour, INetworkRunnerCallbacks
+public class PlayerInput : MonoBehaviour, INetworkRunnerCallbacks
 {
     private PlayerInputData _inputData;
     private InputAction _moveAction;
+    private bool _resetInput = false;
     void Start()
     {
         _moveAction = InputSystem.actions.FindAction("Move");
     }
     void Update()
     {
-        if (HasInputAuthority)
+        if (_resetInput)
         {
-            _inputData.moveDirection = _moveAction.ReadValue<Vector2>();
-            /*
-            if (_inputData.moveDirection != Vector2.zero)
-            {
-                _sprite.color = Color.black;
-            }
-            else
-            {
-                _sprite.color = Color.red;
-            }
-            */
+            _inputData = default;
+            _resetInput = false;
         }
-    }
-    public override void Spawned()
-    {
-        Runner?.AddCallbacks(this);
-    }
-
-    public override void Despawned(NetworkRunner runner, bool hasState)
-    {
-        runner?.RemoveCallbacks(this);
+        _inputData.moveDirection = _moveAction.ReadValue<Vector2>();
     }
 
     void INetworkRunnerCallbacks.OnPlayerJoined(NetworkRunner runner, PlayerRef player)
@@ -53,7 +37,11 @@ public class PlayerInput : NetworkBehaviour, INetworkRunnerCallbacks
     }
     void INetworkRunnerCallbacks.OnInput(NetworkRunner runner, NetworkInput input)
     {
-        input.Set(_inputData);
+        if (!input.Set(_inputData))
+        {
+            Debug.Log("Uh Oh!");
+        }
+        _resetInput = true;
     }
     void INetworkRunnerCallbacks.OnInputMissing(NetworkRunner runner, PlayerRef player, NetworkInput input)
     {

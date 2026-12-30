@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 5943970094234120515}
   - component: {fileID: 1161528920209789257}
   - component: {fileID: 5727594928608659911}
-  - component: {fileID: 9078719522955493465}
   m_Layer: 0
   m_Name: PlayerPrefab
   m_TagString: Untagged
@@ -57,7 +56,6 @@ MonoBehaviour:
   NetworkedBehaviours:
   - {fileID: 1161528920209789257}
   - {fileID: 5943970094234120515}
-  - {fileID: 9078719522955493465}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &5943970094234120515
 MonoBehaviour:
@@ -88,7 +86,7 @@ MonoBehaviour:
   _stateAuthorityChangeErrorCorrectionDelta: 0
   SyncScale: 0
   SyncParent: 1
-  _interpolationTarget: {fileID: 0}
+  _interpolationTarget: {fileID: 1108145627065712789}
 --- !u!50 &5727594928608659911
 Rigidbody2D:
   serializedVersion: 5
@@ -114,20 +112,8 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
---- !u!114 &9078719522955493465
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6950105347609747521}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a97a0bb8254710e419a0cb5f25097f5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
 --- !u!1 &9163189446310102025
 GameObject:
   m_ObjectHideFlags: 0

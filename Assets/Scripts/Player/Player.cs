@@ -23,7 +23,7 @@ public class Player : NetworkBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     public override void FixedUpdateNetwork()
@@ -31,7 +31,8 @@ public class Player : NetworkBehaviour
         if (GetInput(out PlayerInputData data))
         {
             data.moveDirection.Normalize();
-            _body.MovePosition(speed * Runner.DeltaTime * data.moveDirection + _body.position);
+            _body.linearVelocity = speed * data.moveDirection;
+            //_body.MovePosition(speed * Runner.DeltaTime * data.moveDirection + _body.position);
             _sprite.color = Color.purple;
         }
         else

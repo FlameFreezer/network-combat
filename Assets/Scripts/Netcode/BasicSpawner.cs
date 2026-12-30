@@ -13,7 +13,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     private NetworkRunner _runner;
     [SerializeField] private NetworkPrefabRef _playerPrefab;
     private Dictionary<PlayerRef, NetworkObject> _spawnedCharacters = new Dictionary<PlayerRef, NetworkObject>();
-    //private InputAction _moveAction;
+    private InputAction _moveAction;
     private string _sessionName;
     private string _sessionPassword = "";
     [SerializeField] private string _combatScenePath;
@@ -43,7 +43,7 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //_moveAction = InputSystem.actions.FindAction("Move");
+        _moveAction = InputSystem.actions.FindAction("Move");
         EventBus.Instance.OnSessionNameInputted += (sessionName) =>
         {
             _sessionName = sessionName;
@@ -85,11 +85,14 @@ public class BasicSpawner : MonoBehaviour, INetworkRunnerCallbacks
     void INetworkRunnerCallbacks.OnInput(NetworkRunner runner, NetworkInput input)
     {
         /*
-        var data = new NetworkInputData();
+        var data = new PlayerInputData();
 
-        data.Direction = _moveAction.ReadValue<Vector2>();
+        data.moveDirection = _moveAction.ReadValue<Vector2>();
 
-        input.Set(data);
+        if (!input.Set(data))
+        {
+            Debug.Log("Uh Oh!");
+        }
         */
     }
     void INetworkRunnerCallbacks.OnInputMissing(NetworkRunner runner, PlayerRef player, NetworkInput input)
